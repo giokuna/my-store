@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>mycase.ge – Give your old iPhone the latest look</title>
+<meta name="claude:search" content="One-product shop page for a phone case that makes an older iPhone look like the newest model. Visitors pick their iPhone model and color, see a live preview, and send an order by WhatsApp or Telegram with cash on delivery. Similar to a simple single-product landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef0f3;--card:#fff;--ink:#14171c;--mute:#5b6370;--line:#d8dce2;--accent:#2f5bff;--onaccent:#fff;--case:#1c1f26;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1115;--card:#181b21;--ink:#f1f3f6;--mute:#9aa3b0;--line:#2a2f38;--accent:#6c8cff;--onaccent:#0f1115}}
+:root[data-theme="dark"]{--bg:#0f1115;--card:#181b21;--ink:#f1f3f6;--mute:#9aa3b0;--line:#2a2f38;--accent:#6c8cff;--onaccent:#0f1115}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Sora,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;line-height:1.55}
+main{max-width:980px;margin:0 auto;padding:28px 18px 60px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.02em}
+.lang button{background:none;border:1px solid var(--line);color:var(--ink);padding:5px 10px;border-radius:8px;cursor:pointer;font:inherit;font-size:13px}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+h1{font-size:clamp(34px,5.5vw,52px);line-height:1.08;letter-spacing:-.03em;margin:0 0 14px;font-weight:800}
+.sub{color:var(--mute);margin:0 0 22px;max-width:46ch}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;position:sticky;top:16px}
+.phone{width:190px;height:390px;border-radius:38px;background:var(--case);position:relative;box-shadow:0 18px 40px rgba(0,0,0,.28),inset 0 0 0 3px rgba(255,255,255,.08);transition:background .25s}
+.cam{position:absolute;top:14px;left:14px;width:84px;height:88px;border-radius:24px;background:rgba(0,0,0,.28);box-shadow:inset 0 0 0 2px rgba(255,255,255,.12)}
+.cam i{position:absolute;width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#4a5160,#07080a 62%);box-shadow:0 0 0 3px rgba(255,255,255,.14)}
+.cam i:nth-child(1){top:8px;left:8px}.cam i:nth-child(2){top:46px;left:8px}.cam i:nth-child(3){top:27px;left:44px}
+.cam b{position:absolute;top:8px;right:9px;width:10px;height:10px;border-radius:50%;background:#f4e7b2}
+.badge{position:absolute;bottom:22px;left:0;right:0;text-align:center;font-size:12px;color:rgba(255,255,255,.7);font-weight:600}
+.light .badge{color:rgba(0,0,0,.55)}
+.cap{font-size:14px;color:var(--mute);text-align:center;margin:0}
+form{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px}
+fieldset{border:0;padding:0;margin:0 0 18px}
+legend,label{font-weight:600;font-size:14px;margin-bottom:8px;display:block;padding:0}
+select,input[type=text],input[type=tel],input[type=number],textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
+textarea{resize:vertical;min-height:70px}
+.swatches{display:flex;gap:12px;flex-wrap:wrap}
+.sw{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 6px;cursor:pointer;font-size:14px;font-weight:400;margin:0;background:var(--bg)}
+.sw input{position:absolute;opacity:0;pointer-events:none}
+.sw span.dot{width:24px;height:24px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
+.sw:has(input:checked){border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.sw:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 100px;gap:12px}
+.total{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:14px;margin:6px 0 14px}
+.total strong{font-size:26px;letter-spacing:-.02em}
+.btn{width:100%;border:0;border-radius:12px;padding:14px;font:inherit;font-weight:600;font-size:16px;cursor:pointer;background:var(--accent);color:var(--onaccent);margin-bottom:10px}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,.lang button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.note{font-size:13px;color:var(--mute);margin:0}
+.err{color:#d23b3b;font-size:14px;min-height:20px;margin:0 0 8px}
+ul.facts{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:8px;font-size:15px}
+ul.facts li::before{content:"✓ ";color:var(--accent);font-weight:800}
+footer{margin-top:40px;color:var(--mute);font-size:12px;max-width:70ch}
+.phone{flex:none}
+.side{display:flex;flex-direction:column;gap:8px;min-width:0;flex:1}
+.side.r{align-items:flex-end;text-align:right}
+.lg{font-weight:600;font-size:13px;display:block}
+.chips{display:flex;flex-direction:column;gap:5px}
+.chips[hidden]{display:none}
+.pick{display:flex;gap:14px;align-items:flex-end;width:100%}
+.pm{flex:1;min-width:0}
+.pc{flex:none}
+.pick .lg{margin-bottom:6px}
+.pick .swatches{flex-wrap:nowrap;gap:8px}
+.pick .sw{padding:3px;border-radius:50%;gap:0}
+.pick .sw .dot{width:30px;height:30px}
+.sw{padding:4px;border-radius:50%;gap:0}
+.sw span.dot{width:38px;height:38px}
+.crow{display:flex;align-items:center;flex-wrap:nowrap;gap:10px}
+.crow .swatches{flex-wrap:nowrap;gap:4px}
+.cname{font-weight:600;font-size:17px;white-space:nowrap}
+.sw .nm{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.side.r{flex:none}
+.dd{position:relative;z-index:30}
+.ddbtn{width:100%;max-width:104px;display:flex;justify-content:space-between;align-items:center;gap:4px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:12px;font-weight:600;cursor:pointer;white-space:nowrap}
+.ddbtn i{font-style:normal;font-size:11px}
+.ddbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.dd .chips{position:absolute;top:100%;left:0;margin-top:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;box-shadow:0 12px 30px rgba(0,0,0,.28);min-width:130px}
+.chip{position:relative;display:block;margin:0;cursor:pointer}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:block;text-align:center;white-space:nowrap;border:1px solid var(--line);background:var(--bg);border-radius:9px;padding:6px 4px;font-size:12px;font-weight:600}
+.chip:has(input:checked) span{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.chip:has(input:focus-visible) span{outline:2px solid var(--ink);outline-offset:2px}
+.sw{position:relative}
+.side .swatches{flex-direction:column;flex-wrap:nowrap;gap:10px;align-items:flex-end}
+.side .sw{padding:3px;border-radius:50%;gap:0}
+.side .sw .dot{width:30px;height:30px}
+.free{display:inline-block;width:fit-content;background:var(--accent);color:var(--onaccent);font-weight:600;font-size:16px;padding:7px 16px;border-radius:999px;margin:0 0 16px}
+.ship{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;margin:4px 0 10px}
+.ship strong{color:var(--accent)}
+.th{background:none;border:1px solid var(--line);color:var(--ink);padding:5px 11px;border-radius:8px;cursor:pointer;font:inherit;font-size:15px;line-height:1.2}
+.th:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.th svg{display:block}
+@media(max-width:760px){main{padding:14px 14px 48px}header{margin-bottom:14px}.grid{gap:12px}section{display:contents}h1{order:1;font-size:30px;margin:0}.sub{display:none}.stage{order:2;position:static;padding:4px 0 10px;background:none;border:0}.phone{transform:scale(.62);margin:-74px 0}.badge{display:none}form{order:3}.free{order:1;margin:0;justify-self:center}.btn{padding:16px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="logo">mycase.ge</div>
+  <div style="display:flex;gap:8px;align-items:center">
+  <button type="button" id="theme" class="th" aria-label="Switch light or dark mode">☾</button>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" id="langbtn" aria-label="Language">ქარ</button>
+  </div>
+  </div>
+</header>
+
+<div class="grid">
+  <section>
+    <h1 data-t="h1">Make your old iPhone look brand new.</h1>
+    <p class="free" data-t="freeTag">Free shipping across Georgia</p>
+    <p class="sub" data-t="sub">One case that gives your older iPhone the camera design and look of the latest model. Choose your phone and color, then order in a minute.</p>
+    <div class="stage" id="stage">
+      <div class="phone" id="phone" role="img" aria-label="Case preview">
+        <div class="cam"><i></i><i></i><i></i><b></b></div>
+        <div class="badge" id="badge"></div>
+      </div>
+    </div>
+  </section>
+
+  <form id="f" novalidate>
+    <fieldset>
+      <label for="model" data-t="lModel">Your iPhone</label>
+      <select id="model"></select>
+    </fieldset>
+    <fieldset>
+      <legend data-t="lColor">Color</legend>
+      <div class="crow"><div class="swatches" id="colors"></div><span class="cname" id="cname"></span></div>
+    </fieldset>
+    <fieldset>
+      <label for="name" data-t="lName">Full name</label>
+      <input id="name" type="text" autocomplete="name">
+    </fieldset>
+    <fieldset>
+      <label for="phoneNo" data-t="lPhone">Phone number</label>
+      <input id="phoneNo" type="tel" autocomplete="tel" placeholder="5XX XX XX XX">
+    </fieldset>
+    <fieldset>
+      <label for="addr" data-t="lAddr">Delivery address</label>
+      <textarea id="addr" autocomplete="street-address"></textarea>
+    </fieldset>
+    <div class="ship"><span data-t="ship">Shipping</span><strong data-t="free">Free</strong></div>
+    <div class="total"><span data-t="total">Total</span><strong id="total"></strong></div>
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn" type="button" id="wa" data-t="bWa">Order</button>
+  </form>
+</div>
+
+
+</main>
+
+<script>
+/* ===== EDIT THESE ===== */
+var CONFIG = {
+  whatsapp: "995551182945",   // your number, digits only, with country code 995
+  price: 39,                  // price of one case, in GEL
+  models: ["iPhone 13 Pro","iPhone 13 Pro Max","iPhone 14 Pro","iPhone 14 Pro Max","iPhone 15 Pro","iPhone 15 Pro Max","iPhone 16 Pro","iPhone 16 Pro Max","iPhone 17 Pro","iPhone 17 Pro Max"],
+  colors: [
+    {id:"burgundy",en:"Burgundy",ka:"ბურგუნდი",hex:"#6e1f35",light:false},
+    {id:"glacier",en:"Glacier",ka:"გლაციერი",hex:"#98bde6",light:true},
+    {id:"black",en:"Black",ka:"შავი",hex:"#1c1f26",light:false},
+    {id:"white",en:"White",ka:"თეთრი",hex:"#f2f3f5",light:true}
+  ]
+};
+/* ====================== */
+var T={
+ en:{h1:"Make your old iPhone look brand new.",sub:"One case that gives your older iPhone the camera design and look of the latest model. Choose your phone and color, then order in a minute.",f1:"Made for your exact iPhone model",f2:"Pay cash when it arrives",f3:"Delivery in Tbilisi and across Georgia",lModel:"Your iPhone",pick:"Select model",errM:"Please choose your iPhone model.",lColor:"Color",lName:"Full name",lQty:"Qty",lPhone:"Phone number",freeTag:"Free shipping across Georgia",ship:"Shipping",free:"Free",lAddr:"Delivery address",total:"Total",bWa:"Order",bTg:"Order on Telegram",note:"Your order opens as a ready message. Send it and we will confirm by phone.",disc:"Not affiliated with or endorsed by Apple Inc. iPhone is a trademark of Apple Inc. Cases are compatible with the listed models.",cap:"Case for {m}, {c}",badge:"Looks like the latest iPhone",err:"Please enter your name, phone number and address.",msg:"New order\nCase for: {m}\nColor: {c}\nTotal: {t} GEL\nName: {n}\nPhone: {p}\nAddress: {a}"},
+ ka:{h1:"გარდასახე ძველი iPhone, მიიღე ახალი 18 Pro.",sub:"ერთი ქეისი, რომელიც ძველ iPhone-ს უახლესი მოდელის კამერისა და იერსახის მისცემს. აირჩიეთ ტელეფონი და ფერი და შეუკვეთეთ ერთ წუთში.",f1:"თქვენი iPhone-ის ზუსტი მოდელისთვის",f2:"გადაიხადეთ ნაღდით მიღებისას",f3:"მიწოდება თბილისსა და მთელ საქართველოში",lModel:"თქვენი iPhone",pick:"აირჩიეთ მოდელი",errM:"გთხოვთ, აირჩიოთ თქვენი iPhone-ის მოდელი.",lColor:"ფერი",lName:"სახელი და გვარი",lQty:"რაოდ.",lPhone:"ტელეფონის ნომერი",freeTag:"უფასო მიწოდება მთელ საქართველოში",ship:"მიწოდება",free:"უფასო",lAddr:"მისამართი",total:"ჯამი",bWa:"შეკვეთა",bTg:"შეკვეთა Telegram-ში",note:"შეკვეთა მზა შეტყობინებად გაიხსნება. გააგზავნეთ და ტელეფონით დაგიდასტურებთ.",disc:"Apple Inc.-თან არ არის დაკავშირებული. iPhone არის Apple Inc.-ის სავაჭრო ნიშანი. ქეისები თავსებადია მითითებულ მოდელებთან.",cap:"ქეისი: {m}, {c}",badge:"უახლესი iPhone-ის იერსახე",err:"შეიყვანეთ სახელი, ტელეფონი და მისამართი.",msg:"ახალი შეკვეთა\nქეისი: {m}\nფერი: {c}\nჯამი: {t} ლარი\nსახელი: {n}\nტელეფონი: {p}\nმისამართი: {a}"}
+};
+var lang="en", $=function(i){return document.getElementById(i)};
+var modelEl=$("model"), colorsEl=$("colors");
+function curModel(){return modelEl.value}
+
+var ph=document.createElement("option");ph.value="";ph.disabled=true;ph.selected=true;modelEl.appendChild(ph);
+CONFIG.models.forEach(function(m){var o=document.createElement("option");o.value=o.textContent=m;modelEl.appendChild(o)});
+CONFIG.colors.forEach(function(c,i){
+  var l=document.createElement("label");l.className="sw";
+  l.innerHTML='<input type="radio" name="color" value="'+c.id+'"'+(i===0?' checked':'')+'><span class="dot" style="background:'+c.hex+'"></span><span class="nm"></span>';
+  colorsEl.appendChild(l);
+});
+function curColor(){var id=document.querySelector('input[name=color]:checked').value;return CONFIG.colors.filter(function(c){return c.id===id})[0]}
+function qty(){return 1}
+function fill(s,o){return s.replace(/\{(\w)\}/g,function(_,k){return o[k]})}
+function refresh(){
+  var c=curColor(),t=T[lang];
+  $("phone").style.background=c.hex;
+  $("stage").className="stage"+(c.light?" light":"");
+  $("badge").textContent=t.badge;
+  $("cname").textContent=c[lang];
+  $("total").textContent=(CONFIG.price*qty())+" ₾";
+  [].forEach.call(document.querySelectorAll(".sw .nm"),function(n,i){n.textContent=CONFIG.colors[i][lang]});
+}
+function setLang(l){
+  lang=l;document.documentElement.lang=l;modelEl.options[0].textContent=T[l].pick;
+  [].forEach.call(document.querySelectorAll("[data-t]"),function(e){e.textContent=T[l][e.getAttribute("data-t")]});
+  $("langbtn").textContent=l==="en"?"ქარ":"EN";
+  refresh();
+}
+function build(){
+  var n=$("name").value.trim(),p=$("phoneNo").value.trim(),a=$("addr").value.trim();
+  if(!modelEl.value){$("err").textContent=T[lang].errM;modelEl.focus();return null}
+  if(!n||!p||!a){$("err").textContent=T[lang].err;return null}
+  $("err").textContent="";
+  var q=qty();
+  return fill(T[lang].msg,{m:curModel(),c:curColor()[lang],q:q,t:CONFIG.price*q,n:n,p:p,a:a});
+}
+$("wa").onclick=function(){var m=build();if(m)window.open("https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(m),"_blank")};
+modelEl.addEventListener("change",refresh);
+colorsEl.addEventListener("change",refresh);
+$("langbtn").onclick=function(){setLang(lang==="en"?"ka":"en")};
+var SUN='<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>';
+var MOON='<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+var root=document.documentElement;
+function isDark(){return root.dataset.theme?root.dataset.theme==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches}
+function setTheme(t){root.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}$("theme").innerHTML=t==="dark"?SUN:MOON}
+try{var saved=localStorage.getItem("theme");if(saved)root.dataset.theme=saved}catch(e){}
+$("theme").innerHTML=isDark()?SUN:MOON;
+$("theme").onclick=function(){setTheme(isDark()?"light":"dark")};
+setLang("ka");
+</script>
+</body>
+</html>
