@@ -221,32 +221,6 @@ form,.foot,.stage{background:var(--form-sheen),var(--form-bg);-webkit-backdrop-f
 .free{box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
 .btn{box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 6px 14px -4px color-mix(in srgb,var(--accent) 45%,transparent)}
 @media(max-width:760px){body::after{animation:none}.stage{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}}
-
-.car{max-width:100%}
-.slide{cursor:zoom-in}
-.expand{position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:12px;border:1px solid var(--glass-line);background:var(--glass);color:var(--ink);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:grid;place-items:center;cursor:pointer;padding:0;z-index:2}
-.expand svg,.lbx svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.lb{position:fixed;inset:0;z-index:100;background:rgba(6,8,12,.94);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);opacity:0;transition:opacity .22s}
-.lb.show{opacity:1}
-.lb[hidden]{display:none}
-.lbtrack{position:absolute;inset:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;touch-action:pan-x pinch-zoom}
-.lbtrack::-webkit-scrollbar{display:none}
-.lbtrack img{flex:0 0 100%;width:100%;height:100%;object-fit:contain;scroll-snap-align:center;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);-webkit-user-drag:none}
-.lbbtn{position:absolute;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.14);color:#fff;font-size:26px;line-height:1;display:grid;place-items:center;cursor:pointer;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding:0 0 3px}
-.lbx{top:calc(14px + env(safe-area-inset-top,0px));right:14px;padding:0}
-.lbp{left:14px;top:calc(50% - 22px)}.lbn{right:14px;top:calc(50% - 22px)}
-@media(hover:none){.lbp,.lbn{display:none}}
-.lbc{position:absolute;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom,0px));text-align:center;color:#fff;font-size:13px;opacity:.85;pointer-events:none}
-.free{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 10px;padding:7px 18px 7px 7px;font-size:15px;border-radius:26px;text-align:center}
-.free .big{background:rgba(255,255,255,.96);color:#1f3fd0;padding:5px 15px;border-radius:999px;font-size:21px;font-weight:800;letter-spacing:-.01em;box-shadow:0 2px 8px rgba(0,0,0,.18)}
-.ship{align-items:center}
-.sv{display:flex;align-items:baseline;gap:8px}
-.ship strong{font-size:24px;letter-spacing:-.01em}
-.sv em{font-style:normal;font-size:15px;font-weight:600;color:var(--ink)}
-.assure{margin:14px 0 0;text-align:center;font-size:12.5px;color:var(--mute)}
-@media(max-width:760px){.car{max-width:100%}.free{justify-self:center}}
-.free{flex-direction:column;flex-wrap:nowrap;gap:6px;padding:8px 24px 11px;border-radius:26px;width:fit-content}
-.free .big{font-size:23px;padding:4px 18px}
 </style>
 </head>
 <body>
@@ -264,10 +238,10 @@ form,.foot,.stage{background:var(--form-sheen),var(--form-bg);-webkit-backdrop-f
 <div class="grid">
   <section>
     <h1 data-t="h1">Make your old iPhone look brand new.</h1>
-    <p class="free" id="ftag"></p>
+    <p class="free" data-t="freeTag">Free shipping across Georgia</p>
     <p class="sub" data-t="sub">One case that gives your older iPhone the camera design and look of the latest model. Choose your phone and color, then order in a minute.</p>
     <div class="stage" id="stage">
-      <div class="car" id="car" role="region" aria-roledescription="carousel" aria-label="Photos"><div class="track" id="track" tabindex="0"></div><button type="button" class="nav prev" id="prev" aria-label="Previous">&#8249;</button><button type="button" class="nav next" id="next" aria-label="Next">&#8250;</button><button type="button" class="expand" id="expand" aria-label="Fullscreen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><div class="dots" id="dots"></div></div>
+      <div class="car" id="car" role="region" aria-roledescription="carousel" aria-label="Photos"><div class="track" id="track" tabindex="0"></div><button type="button" class="nav prev" id="prev" aria-label="Previous">&#8249;</button><button type="button" class="nav next" id="next" aria-label="Next">&#8250;</button><div class="dots" id="dots"></div></div>
     </div>
   </section>
 
@@ -293,12 +267,13 @@ form,.foot,.stage{background:var(--form-sheen),var(--form-bg);-webkit-backdrop-f
       <label for="addr" data-t="lAddr">Delivery address</label>
       <textarea id="addr" autocomplete="street-address"></textarea>
     </fieldset>
-    <div class="ship"><span data-t="ship">Shipping</span><span class="sv"><strong data-t="free">Free</strong><em data-t="eta"></em></span></div>
+    <div class="ship"><span data-t="ship">Shipping</span><strong data-t="free">Free</strong></div>
+    <p class="eta" data-t="eta"></p>
     <div class="total"><span data-t="total">Total</span><strong id="total"></strong></div>
     <p class="err" id="err" role="alert"></p>
     <button class="btn" type="button" id="wa" data-t="bWa">Order</button>
     <p class="ok" id="ok" role="status"></p>
-    <p class="assure" data-t="assure"></p>
+    <ol class="how"><li><i>1</i><span data-t="how1"></span></li><li><i>2</i><span data-t="how2"></span></li><li><i>3</i><span data-t="how3"></span></li></ol>
   </form>
 </div>
 
@@ -313,7 +288,7 @@ form,.foot,.stage{background:var(--form-sheen),var(--form-bg);-webkit-backdrop-f
 <p><b>ღირებულება: 39 ლარი (GEL) ერთი ქეისისთვის.</b> მიწოდება უფასოა მთელ საქართველოში.</p>
 <p>ქეისი არ არის Apple Inc.-ის პროდუქტი. casebi.ge არ არის დაკავშირებული Apple Inc.-თან. iPhone არის Apple Inc.-ის სავაჭრო ნიშანი.</p></div>
 <div class="pn" id="p-delivery" hidden><p>მიწოდება ხორციელდება მთელ საქართველოში და უფასოა.</p>
-<p>მიწოდების ვადა: 1–2 დღე.</p>
+<p>შეკვეთის დამუშავება: 1 სამუშაო დღე. მიწოდების ვადა: თბილისში 1–2 სამუშაო დღე, რეგიონებში 2–4 სამუშაო დღე.</p>
 <p>კურიერი დაგიკავშირდებათ შეკვეთისას მითითებულ ტელეფონის ნომერზე. გთხოვთ, ამანათის მიღებისას შეამოწმოთ ის.</p></div>
 <div class="pn" id="p-returns" hidden><p><b>გაუქმება:</b> შეკვეთის გაუქმება შესაძლებელია გაგზავნამდე ტელეფონით ან WhatsApp-ით. გაუქმების შემთხვევაში გადახდილი თანხა სრულად დაგიბრუნდებათ.</p>
 <p><b>დაბრუნება:</b> პროდუქტის დაბრუნება შესაძლებელია მიღებიდან 14 კალენდარული დღის განმავლობაში, თუ ის გამოუყენებელია და ინახავს პირვანდელ სახეს. დაბრუნებისთვის დაგვიკავშირდით ტელეფონით ან ელფოსტით. დაბრუნების მიწოდების ხარჯს ფარავს მყიდველი.</p>
@@ -337,7 +312,6 @@ form,.foot,.stage{background:var(--form-sheen),var(--form-bg);-webkit-backdrop-f
 <div class="copy">© 2026 casebi.ge · ყველა უფლება დაცულია</div>
 </footer>
 </main>
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photos" hidden><div class="lbtrack" id="lbtrack"></div><button type="button" class="lbbtn lbx" id="lbx" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button type="button" class="lbbtn lbp" id="lbp" aria-label="Previous">&#8249;</button><button type="button" class="lbbtn lbn" id="lbn" aria-label="Next">&#8250;</button><div class="lbc" id="lbc"></div></div>
 <div class="sticky" id="sticky"><b id="sp"></b><button type="button" class="btn" id="sb"></button></div>
 
 <script>
@@ -355,8 +329,8 @@ var CONFIG = {
 };
 /* ====================== */
 var T={
- en:{h1:"Make your old iPhone look brand new.",sub:"One case that gives your older iPhone the camera design and look of the latest model. Choose your phone and color, then order in a minute.",f1:"Made for your exact iPhone model",f2:"Pay cash when it arrives",f3:"Delivery in Tbilisi and across Georgia",lModel:"Your iPhone",pick:"Select model",phName:"e.g. Giorgi Beridze",eta:"1–2 days",assure:"14-day returns · Made to fit your model",how1:"Choose your model and color",how2:"Send the order",how3:"We confirm and deliver",sent:"WhatsApp opened. Send the message to place your order.",phAddr:"City, street, house number",errM:"Please choose your iPhone model.",lColor:"Color",lName:"Full name",lQty:"Qty",lPhone:"Phone number",freeTag:"Free shipping across Georgia",ship:"Shipping",free:"Free",lAddr:"Delivery address",total:"Total",bWa:"Order",bTg:"Order on Telegram",note:"Your order opens as a ready message. Send it and we will confirm by phone.",disc:"Not affiliated with or endorsed by Apple Inc. iPhone is a trademark of Apple Inc. Cases are compatible with the listed models.",cap:"Case for {m}, {c}",badge:"Looks like the latest iPhone",err:"Please enter your name, phone number and address.",msg:"New order\nCase for: {m}\nColor: {c}\nTotal: {t} GEL\nName: {n}\nPhone: {p}\nAddress: {a}"},
- ka:{h1:"გარდასახე ძველი iPhone, მიიღე ახალი 18 Pro.",sub:"ერთი ქეისი, რომელიც ძველ iPhone-ს უახლესი მოდელის კამერისა და იერსახის მისცემს. აირჩიეთ ტელეფონი და ფერი და შეუკვეთეთ ერთ წუთში.",f1:"თქვენი iPhone-ის ზუსტი მოდელისთვის",f2:"გადაიხადეთ ნაღდით მიღებისას",f3:"მიწოდება თბილისსა და მთელ საქართველოში",lModel:"თქვენი iPhone",pick:"აირჩიეთ მოდელი",phName:"მაგ. გიორგი ბერიძე",eta:"1–2 დღე",assure:"14 დღე დაბრუნება · მორგებულია თქვენს მოდელზე",how1:"აირჩიეთ მოდელი და ფერი",how2:"გააგზავნეთ შეკვეთა",how3:"დაგიდასტურებთ და მიგიტანთ",sent:"გაიხსნა WhatsApp. გააგზავნეთ შეტყობინება და შეკვეთა გაფორმდება.",phAddr:"ქალაქი, ქუჩა, სახლის ნომერი",errM:"გთხოვთ, აირჩიოთ თქვენი iPhone-ის მოდელი.",lColor:"ფერი",lName:"სახელი და გვარი",lQty:"რაოდ.",lPhone:"ტელეფონის ნომერი",freeTag:"უფასო მიწოდება მთელ საქართველოში",ship:"მიწოდება",free:"უფასო",lAddr:"მისამართი",total:"ჯამი",bWa:"შეკვეთა",bTg:"შეკვეთა Telegram-ში",note:"შეკვეთა მზა შეტყობინებად გაიხსნება. გააგზავნეთ და ტელეფონით დაგიდასტურებთ.",disc:"Apple Inc.-თან არ არის დაკავშირებული. iPhone არის Apple Inc.-ის სავაჭრო ნიშანი. ქეისები თავსებადია მითითებულ მოდელებთან.",cap:"ქეისი: {m}, {c}",badge:"უახლესი iPhone-ის იერსახე",err:"შეიყვანეთ სახელი, ტელეფონი და მისამართი.",msg:"ახალი შეკვეთა\nქეისი: {m}\nფერი: {c}\nჯამი: {t} ლარი\nსახელი: {n}\nტელეფონი: {p}\nმისამართი: {a}"}
+ en:{h1:"Make your old iPhone look brand new.",sub:"One case that gives your older iPhone the camera design and look of the latest model. Choose your phone and color, then order in a minute.",f1:"Made for your exact iPhone model",f2:"Pay cash when it arrives",f3:"Delivery in Tbilisi and across Georgia",lModel:"Your iPhone",pick:"Select model",phName:"e.g. Giorgi Beridze",eta:"Tbilisi 1–2 working days, other regions 2–4",how1:"Choose your model and color",how2:"Send the order",how3:"We confirm and deliver",sent:"WhatsApp opened. Send the message to place your order.",phAddr:"City, street, house number",errM:"Please choose your iPhone model.",lColor:"Color",lName:"Full name",lQty:"Qty",lPhone:"Phone number",freeTag:"Free shipping across Georgia",ship:"Shipping",free:"Free",lAddr:"Delivery address",total:"Total",bWa:"Order",bTg:"Order on Telegram",note:"Your order opens as a ready message. Send it and we will confirm by phone.",disc:"Not affiliated with or endorsed by Apple Inc. iPhone is a trademark of Apple Inc. Cases are compatible with the listed models.",cap:"Case for {m}, {c}",badge:"Looks like the latest iPhone",err:"Please enter your name, phone number and address.",msg:"New order\nCase for: {m}\nColor: {c}\nTotal: {t} GEL\nName: {n}\nPhone: {p}\nAddress: {a}"},
+ ka:{h1:"გარდასახე ძველი iPhone, მიიღე ახალი 18 Pro.",sub:"ერთი ქეისი, რომელიც ძველ iPhone-ს უახლესი მოდელის კამერისა და იერსახის მისცემს. აირჩიეთ ტელეფონი და ფერი და შეუკვეთეთ ერთ წუთში.",f1:"თქვენი iPhone-ის ზუსტი მოდელისთვის",f2:"გადაიხადეთ ნაღდით მიღებისას",f3:"მიწოდება თბილისსა და მთელ საქართველოში",lModel:"თქვენი iPhone",pick:"აირჩიეთ მოდელი",phName:"მაგ. გიორგი ბერიძე",eta:"თბილისში 1–2 სამუშაო დღე, რეგიონებში 2–4",how1:"აირჩიეთ მოდელი და ფერი",how2:"გააგზავნეთ შეკვეთა",how3:"დაგიდასტურებთ და მიგიტანთ",sent:"გაიხსნა WhatsApp. გააგზავნეთ შეტყობინება და შეკვეთა გაფორმდება.",phAddr:"ქალაქი, ქუჩა, სახლის ნომერი",errM:"გთხოვთ, აირჩიოთ თქვენი iPhone-ის მოდელი.",lColor:"ფერი",lName:"სახელი და გვარი",lQty:"რაოდ.",lPhone:"ტელეფონის ნომერი",freeTag:"უფასო მიწოდება მთელ საქართველოში",ship:"მიწოდება",free:"უფასო",lAddr:"მისამართი",total:"ჯამი",bWa:"შეკვეთა",bTg:"შეკვეთა Telegram-ში",note:"შეკვეთა მზა შეტყობინებად გაიხსნება. გააგზავნეთ და ტელეფონით დაგიდასტურებთ.",disc:"Apple Inc.-თან არ არის დაკავშირებული. iPhone არის Apple Inc.-ის სავაჭრო ნიშანი. ქეისები თავსებადია მითითებულ მოდელებთან.",cap:"ქეისი: {m}, {c}",badge:"უახლესი iPhone-ის იერსახე",err:"შეიყვანეთ სახელი, ტელეფონი და მისამართი.",msg:"ახალი შეკვეთა\nქეისი: {m}\nფერი: {c}\nჯამი: {t} ლარი\nსახელი: {n}\nტელეფონი: {p}\nმისამართი: {a}"}
 };
 var lang="en", $=function(i){return document.getElementById(i)};
 var modelEl=$("model"), colorsEl=$("colors");
@@ -383,27 +357,11 @@ function go(i){track.scrollTo({left:i*track.clientWidth,behavior:RM?"auto":"smoo
 function cur(){return Math.round(track.scrollLeft/track.clientWidth)}
 function syncDots(){var i=cur();[].forEach.call(dots.children,function(d,k){d.setAttribute("aria-current",k===i?"true":"false")})}
 track.addEventListener("scroll",syncDots);syncDots();
-var lb=$("lb"),lbt=$("lbtrack"),lastFocus=null;
-SLIDES.forEach(function(u,i){var im=new Image();im.src=u;im.alt=ALTS[i]||"";im.draggable=false;lbt.appendChild(im)});
-function lbCur(){return Math.round(lbt.scrollLeft/lbt.clientWidth)}
-function lbGo(i,instant){lbt.scrollTo({left:i*lbt.clientWidth,behavior:(instant||RM)?"auto":"smooth"})}
-function lbCount(){$("lbc").textContent=(lbCur()+1)+" / "+SLIDES.length}
-lbt.addEventListener("scroll",lbCount);
-function openLB(i){lastFocus=document.activeElement;lb.hidden=false;document.documentElement.style.overflow="hidden";lbGo(i,true);lbCount();requestAnimationFrame(function(){lb.classList.add("show");$("lbx").focus()})}
-function closeLB(){var i=lbCur();lb.classList.remove("show");document.documentElement.style.overflow="";track.scrollTo({left:i*track.clientWidth,behavior:"auto"});setTimeout(function(){lb.hidden=true;if(lastFocus&&lastFocus.focus)lastFocus.focus()},RM?0:220)}
-$("expand").onclick=function(){openLB(cur())};
-track.addEventListener("click",function(){if(DRAGGED){DRAGGED=false;return}openLB(cur())});
-$("lbx").onclick=closeLB;
-$("lbp").onclick=function(){lbGo(Math.max(0,lbCur()-1))};
-$("lbn").onclick=function(){lbGo(Math.min(SLIDES.length-1,lbCur()+1))};
-lb.addEventListener("click",function(e){if(e.target===lb||e.target.tagName==="IMG")closeLB()});
-document.addEventListener("keydown",function(e){if(lb.hidden)return;if(e.key==="Escape")closeLB();else if(e.key==="ArrowRight")$("lbn").click();else if(e.key==="ArrowLeft")$("lbp").click()});
 $("prev").onclick=function(){go(Math.max(0,cur()-1))};
 $("next").onclick=function(){go(Math.min(SLIDES.length-1,cur()+1))};
-var DRAGGED=false;
 (function(){var d=false,sx=0,sl=0;
-track.addEventListener("pointerdown",function(e){if(e.pointerType!=="mouse")return;d=true;DRAGGED=false;sx=e.clientX;sl=track.scrollLeft;track.style.scrollSnapType="none";track.style.cursor="grabbing";track.setPointerCapture(e.pointerId)});
-track.addEventListener("pointermove",function(e){if(d){if(Math.abs(e.clientX-sx)>5)DRAGGED=true;track.scrollLeft=sl-(e.clientX-sx)}});
+track.addEventListener("pointerdown",function(e){if(e.pointerType!=="mouse")return;d=true;sx=e.clientX;sl=track.scrollLeft;track.style.scrollSnapType="none";track.style.cursor="grabbing";track.setPointerCapture(e.pointerId)});
+track.addEventListener("pointermove",function(e){if(d)track.scrollLeft=sl-(e.clientX-sx)});
 function end(){if(!d)return;d=false;track.style.cursor="";track.style.scrollSnapType="";go(cur())}
 track.addEventListener("pointerup",end);track.addEventListener("pointercancel",end);
 })();
@@ -411,7 +369,6 @@ function refresh(){
   var c=curColor(),t=T[lang];
   $("stage").className="stage"+(c.light?" light":"");
   $("wa").textContent=t.bWa+" · "+CONFIG.price+" ₾";
-  var fw=t.freeTag.split(" ");$("ftag").innerHTML="<b class=\"big\">"+fw[0]+"</b><span>"+fw.slice(1).join(" ")+"</span>";
   $("sb").textContent=t.bWa;$("sp").textContent=CONFIG.price+" ₾";$("ok").textContent="";
   document.documentElement.style.setProperty("--tint",c.hex);
   $("cname").textContent=c[lang];
